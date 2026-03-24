@@ -13,10 +13,8 @@
 
 ## 1.1. Clone project.
 
-git clone https://gitlab.com/anhlta/odoo-fitdnu.git
-git checkout cntt15_01
-git clone https://gitlab.com/anhlta/odoo-fitdnu.git
-git checkout 
+git clone https://github.com/VanHoan2005/CNTT-17-12-N8.git
+ 
 
 ## 1.2. cài đặt các thư viện cần thiết
 

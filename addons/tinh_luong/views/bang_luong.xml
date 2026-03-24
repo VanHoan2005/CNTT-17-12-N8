@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ============================================================
+             FORM VIEW
+        ============================================================ -->
+        <record id="view_bang_luong_form" model="ir.ui.view">
+            <field name="name">bang_luong.form</field>
+            <field name="model">bang_luong</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_gui_duyet" string="Gửi duyệt"
+                            type="object" class="btn-primary"
+                            attrs="{'invisible': [('trang_thai', '!=', 'nhap')]}"/>
+                        <button name="action_duyet" string="Duyệt"
+                            type="object" class="btn-primary"
+                            attrs="{'invisible': [('trang_thai', '!=', 'cho_duyet')]}"/>
+                        <button name="action_thanh_toan" string="Đánh dấu đã thanh toán"
+                            type="object" class="btn-success"
+                            attrs="{'invisible': [('trang_thai', '!=', 'da_duyet')]}"/>
+                        <button name="action_huy_duyet" string="Hủy duyệt"
+                            type="object"
+                            attrs="{'invisible': [('trang_thai', 'not in', ['cho_duyet', 'da_duyet'])]}"/>
+                        <button name="action_lam_moi_du_lieu" string="🔄 Làm mới dữ liệu chấm công"
+                            type="object"
+                            attrs="{'invisible': [('trang_thai', 'not in', ['nhap', 'cho_duyet'])]}"/>
+                        <field name="trang_thai" widget="statusbar"
+                            statusbar_visible="nhap,cho_duyet,da_duyet,da_thanh_toan"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_read_only" style="font-size:25px">Bảng lương tháng</div>
+
+                        <group col="4" string="Thông tin chung">
+                            <field name="nhan_vien_id"/>
+                            <field name="thang"/>
+                            <field name="nam"/>
+                            <field name="cau_hinh_luong_id" readonly="1"/>
+                        </group>
+
+                        <group string="Dữ liệu chấm công">
+                            <group col="4">
+                                <field name="so_ngay_di_lam"/>
+                                <field name="so_ngay_vang_mat"/>
+                                <field name="so_ngay_vang_co_phep"/>
+                                <field name="tong_phut_di_muon"/>
+                                <field name="tong_phut_ve_som"/>
+                            </group>
+                        </group>
+
+                        <group string="Tính lương">
+                            <group col="4" string="Thu nhập">
+                                <field name="luong_co_ban" readonly="1"/>
+                                <field name="phu_cap" readonly="1"/>
+                                <field name="thuong"/>
+                            </group>
+                            <group col="4" string="Khấu trừ">
+                                <field name="he_so_khau_tru_di_muon" readonly="1"/>
+                                <field name="tien_khau_tru_di_muon" readonly="1"/>
+                                <field name="he_so_khau_tru_ve_som" readonly="1"/>
+                                <field name="tien_khau_tru_ve_som" readonly="1"/>
+                                <field name="tong_khau_tru" readonly="1"/>
+                            </group>
+                        </group>
+
+                        <group col="2" string="Tổng lương thực nhận">
+                            <field name="tong_luong" readonly="1"
+                                widget="monetary"
+                                options="{'currency_field': False}"
+                                style="font-size:18px; font-weight:bold; color:#217346;"/>
+                        </group>
+
+                        <group string="Ghi chú">
+                            <field name="ghi_chu" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- ============================================================
+             TREE VIEW
+        ============================================================ -->
+        <record id="view_bang_luong_tree" model="ir.ui.view">
+            <field name="name">bang_luong.tree</field>
+            <field name="model">bang_luong</field>
+            <field name="arch" type="xml">
+                <tree decoration-success="trang_thai == 'da_thanh_toan'"
+                      decoration-info="trang_thai == 'da_duyet'"
+                      decoration-warning="trang_thai == 'cho_duyet'"
+                      decoration-muted="trang_thai == 'nhap'">
+                    <field name="nhan_vien_id"/>
+                    <field name="thang"/>
+                    <field name="nam"/>
+                    <field name="so_ngay_di_lam"/>
+                    <field name="tong_phut_di_muon"/>
+                    <field name="tong_phut_ve_som"/>
+                    <field name="luong_co_ban"/>
+                    <field name="phu_cap"/>
+                    <field name="thuong"/>
+                    <field name="tong_khau_tru"/>
+                    <field name="tong_luong"/>
+                    <field name="trang_thai"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ============================================================
+             SEARCH VIEW
+        ============================================================ -->
+        <record id="bang_luong_search" model="ir.ui.view">
+            <field name="model">bang_luong</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="nhan_vien_id"/>
+                    <field name="thang"/>
+                    <field name="nam"/>
+                    <field name="trang_thai"/>
+                    <filter string="Nháp" name="filter_nhap"
+                        domain="[('trang_thai', '=', 'nhap')]"/>
+                    <filter string="Chờ duyệt" name="filter_cho_duyet"
+                        domain="[('trang_thai', '=', 'cho_duyet')]"/>
+                    <filter string="Đã duyệt" name="filter_da_duyet"
+                        domain="[('trang_thai', '=', 'da_duyet')]"/>
+                    <filter string="Đã thanh toán" name="filter_da_thanh_toan"
+                        domain="[('trang_thai', '=', 'da_thanh_toan')]"/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Nhân viên" name="group_nhan_vien"
+                            context="{'group_by': 'nhan_vien_id'}"/>
+                        <filter string="Tháng" name="group_thang"
+                            context="{'group_by': 'thang'}"/>
+                        <filter string="Năm" name="group_nam"
+                            context="{'group_by': 'nam'}"/>
+                        <filter string="Trạng thái" name="group_trang_thai"
+                            context="{'group_by': 'trang_thai'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ============================================================
+             ACTION
+        ============================================================ -->
+        <record id="action_bang_luong" model="ir.actions.act_window">
+            <field name="name">Bảng lương</field>
+            <field name="res_model">bang_luong</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="bang_luong_search"/>
+        </record>
+    </data>
+</odoo>

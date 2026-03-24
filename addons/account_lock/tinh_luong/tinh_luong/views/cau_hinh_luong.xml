@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ============================================================
+             FORM VIEW
+        ============================================================ -->
+        <record id="view_cau_hinh_luong_form" model="ir.ui.view">
+            <field name="name">cau_hinh_luong.form</field>
+            <field name="model">cau_hinh_luong</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="oe_read_only" style="font-size:25px">Cấu hình lương</div>
+                        <group col="4" string="Thông tin nhân viên">
+                            <field name="nhan_vien_id"/>
+                            <field name="ngay_ap_dung"/>
+                        </group>
+                        <group col="4" string="Mức lương">
+                            <field name="luong_co_ban"/>
+                            <field name="phu_cap"/>
+                        </group>
+                        <group col="4" string="Hệ số khấu trừ vi phạm">
+                            <field name="he_so_khau_tru_di_muon"/>
+                            <field name="he_so_khau_tru_ve_som"/>
+                        </group>
+                        <group string="Ghi chú">
+                            <field name="ghi_chu" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- ============================================================
+             TREE VIEW
+        ============================================================ -->
+        <record id="view_cau_hinh_luong_tree" model="ir.ui.view">
+            <field name="name">cau_hinh_luong.tree</field>
+            <field name="model">cau_hinh_luong</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="nhan_vien_id"/>
+                    <field name="ngay_ap_dung"/>
+                    <field name="luong_co_ban"/>
+                    <field name="phu_cap"/>
+                    <field name="he_so_khau_tru_di_muon"/>
+                    <field name="he_so_khau_tru_ve_som"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ============================================================
+             SEARCH VIEW
+        ============================================================ -->
+        <record id="cau_hinh_luong_search" model="ir.ui.view">
+            <field name="model">cau_hinh_luong</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="nhan_vien_id"/>
+                    <field name="ngay_ap_dung"/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Nhân viên" name="group_nhan_vien" context="{'group_by': 'nhan_vien_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ============================================================
+             ACTION
+        ============================================================ -->
+        <record id="action_cau_hinh_luong" model="ir.actions.act_window">
+            <field name="name">Cấu hình lương</field>
+            <field name="res_model">cau_hinh_luong</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="cau_hinh_luong_search"/>
+        </record>
+    </data>
+</odoo>
